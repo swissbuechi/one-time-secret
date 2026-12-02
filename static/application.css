@@ -224,3 +224,7 @@ main > .container {
   background: #d1d5db;
   margin: 0 4px;
 }
+
+.logo-link {
+  display: inline-block;
+}
