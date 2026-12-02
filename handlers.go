@@ -105,9 +105,15 @@ func (s SecretHandlers) CreateMsgHandler(ctx echo.Context) error {
 }
 
 func (s SecretHandlers) GetMsgHandler(ctx echo.Context) error {
-	m, err := s.store.Get(ctx.QueryParam("token"))
+	token := ctx.Request().PostFormValue("token")
+
+	ctx.Response().Header().Set("Cache-Control", "no-store")
+
+	m, err := s.store.Get(token)
 	if err != nil {
-		return echo.NewHTTPError(http.StatusInternalServerError, err)
+		// The Vault error contains the request URL and with it the token, so it must
+		// not reach the response or the request log.
+		return echo.NewHTTPError(http.StatusInternalServerError, "secret could not be read")
 	}
 	r := &MsgResponse{
 		Msg: m,

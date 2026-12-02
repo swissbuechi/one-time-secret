@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/labstack/echo/v4"
@@ -30,7 +31,8 @@ func (f *FakeSecretMsgStorer) Store(msg string) (token string, err error) {
 
 func TestGetMsgHandlerSuccess(t *testing.T) {
 	e := echo.New()
-	req := httptest.NewRequest(http.MethodGet, "/?token=secrettoken", nil)
+	req := httptest.NewRequest(http.MethodPost, "/", strings.NewReader("token=secrettoken"))
+	req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationForm)
 	rec := httptest.NewRecorder()
 	c := e.NewContext(req, rec)
 
@@ -56,9 +58,27 @@ func TestGetMsgHandlerSuccess(t *testing.T) {
 	}
 }
 
+func TestGetMsgHandlerIgnoresQueryToken(t *testing.T) {
+	e := echo.New()
+	req := httptest.NewRequest(http.MethodPost, "/?token=secrettoken", nil)
+	rec := httptest.NewRecorder()
+	c := e.NewContext(req, rec)
+
+	s := &FakeSecretMsgStorer{msg: "secret"}
+	h := NewSecretHandlers(s)
+	if err := h.GetMsgHandler(c); err != nil {
+		t.Fatalf("got error %v, none expected", err)
+	}
+
+	if s.lastUsedToken != "" {
+		t.Fatalf("Storer::Get was called with %q, expected the query token to be ignored", s.lastUsedToken)
+	}
+}
+
 func TestGetMsgHandlerError(t *testing.T) {
 	e := echo.New()
-	req := httptest.NewRequest(http.MethodGet, "/?token=secrettoken", nil)
+	req := httptest.NewRequest(http.MethodPost, "/", strings.NewReader("token=secrettoken"))
+	req.Header.Set(echo.HeaderContentType, echo.MIMEApplicationForm)
 	rec := httptest.NewRecorder()
 	c := e.NewContext(req, rec)
 

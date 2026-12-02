@@ -63,7 +63,7 @@ func main() {
 	e.File("/requestmsg", "static/requestmsg.html")
 	e.Any("/health", HealthHandler)
 	e.GET("/passphrase", passphraseHandler.GetPassphraseHandler)
-	e.GET("/secret", handlers.GetMsgHandler)
+	e.POST("/secret/read", handlers.GetMsgHandler)
 	e.POST("/secret", handlers.CreateMsgHandler)
 	e.Static("/static", "static")
 

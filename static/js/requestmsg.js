@@ -8,22 +8,18 @@ function domReady(fn) {
     }
 }
 
+function fetchSecret(token) {
+    return fetch('/secret/read', {
+        method: 'POST',
+        body: new URLSearchParams({ token: token || '' }),
+        cache: 'no-store',
+    });
+}
+
 domReady(function () {
-    const params = new URL(window.location).searchParams;
+    const params = linkParams();
 
-    console.log(
-        window.location.origin +
-        '/secret?token=' +
-        params.get('token') +
-        '&filetoken=' +
-        params.get('filetoken') +
-        '&filename=' +
-        params.get('filename')
-    );
-
-    fetch('/secret?token=' + params.get('token'), {
-        method: 'GET',
-    })
+    fetchSecret(params.get('token'))
         .then((res) => {
             if (!res.ok) {
                 throw new Error(res);
@@ -53,9 +49,7 @@ function showMsg(msg, filetoken, filename) {
 }
 
 function getSecret(token, name) {
-    fetch('/secret?token=' + token, {
-        method: 'GET',
-    })
+    fetchSecret(token)
         .then((res) => res.json())
         .then((data) => {
             saveData(data.msg, name);
