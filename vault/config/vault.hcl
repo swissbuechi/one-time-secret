@@ -1,4 +1,4 @@
-backend "file" {
+storage "file" {
   path = "/vault/file"
 }
 

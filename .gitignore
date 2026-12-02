@@ -5,3 +5,4 @@ vault/file
 vault/config/cert.pem
 vault/config/cert.key
 docker-compose.yml
+compose-dev.override.yml
