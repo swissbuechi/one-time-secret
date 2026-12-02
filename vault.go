@@ -63,9 +63,6 @@ func (v vault) createOneTimeToken(ttl string) (string, error) {
 
 	var notRenewable bool
 	s, err := t.Create(&api.TokenCreateRequest{
-		// Without explicit policies the child token inherits every policy of the
-		// application token, and the link recipient holds that token. Restrict it to
-		// "default", which is all that is needed to use the token's own cubbyhole.
 		Policies:       []string{"default"},
 		Metadata:       map[string]string{"name": "placeholder"},
 		ExplicitMaxTTL: ttl,
