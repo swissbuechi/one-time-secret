@@ -8,22 +8,25 @@ function domReady(fn) {
     }
 }
 
+// The token is carried in the URL fragment, which the browser never sends to
+// the server. Links created before this change carry it in the query string.
+function linkParams() {
+    const fragment = new URLSearchParams(window.location.hash.slice(1));
+    return fragment.has('token') ? fragment : new URL(window.location).searchParams;
+}
+
+function fetchSecret(token) {
+    return fetch('/secret/read', {
+        method: 'POST',
+        body: new URLSearchParams({ token: token || '' }),
+        cache: 'no-store',
+    });
+}
+
 domReady(function () {
-    const params = new URL(window.location).searchParams;
+    const params = linkParams();
 
-    console.log(
-        window.location.origin +
-        '/secret?token=' +
-        params.get('token') +
-        '&filetoken=' +
-        params.get('filetoken') +
-        '&filename=' +
-        params.get('filename')
-    );
-
-    fetch('/secret?token=' + params.get('token'), {
-        method: 'GET',
-    })
+    fetchSecret(params.get('token'))
         .then((res) => {
             if (!res.ok) {
                 throw new Error(res);
@@ -53,9 +56,7 @@ function showMsg(msg, filetoken, filename) {
 }
 
 function getSecret(token, name) {
-    fetch('/secret?token=' + token, {
-        method: 'GET',
-    })
+    fetchSecret(token)
         .then((res) => res.json())
         .then((data) => {
             saveData(data.msg, name);

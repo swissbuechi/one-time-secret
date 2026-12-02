@@ -69,11 +69,11 @@ function showURL(token, filetoken, filename) {
     const url = document.getElementById('url');
     if (filetoken) {
         url.textContent = `${window.location.origin
-            }/getmsg?token=${encodeURIComponent(token)}&filetoken=${encodeURIComponent(
+            }/getmsg#token=${encodeURIComponent(token)}&filetoken=${encodeURIComponent(
                 filetoken
             )}&filename=${encodeURIComponent(filename)}`;
     } else {
         url.textContent = `${window.location.origin
-            }/getmsg?token=${encodeURIComponent(token)}`;
+            }/getmsg#token=${encodeURIComponent(token)}`;
     }
 }
