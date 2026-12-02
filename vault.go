@@ -63,6 +63,7 @@ func (v vault) createOneTimeToken(ttl string) (string, error) {
 
 	var notRenewable bool
 	s, err := t.Create(&api.TokenCreateRequest{
+		Policies:       []string{"default"},
 		Metadata:       map[string]string{"name": "placeholder"},
 		ExplicitMaxTTL: ttl,
 		NumUses:        2, //1 to create 2 to get
