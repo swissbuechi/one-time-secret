@@ -17,7 +17,7 @@
 
 <body>
     <header>
-        <a href="/" style="display:inline-block">
+        <a href="/" class="logo-link">
             <img alt="Logo" class="logo" src="/static/img/logo/logo.png">
         </a>
     </header>
@@ -33,16 +33,7 @@
         </div>
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/clipboard@1.7.1/dist/clipboard.min.js"></script>
-    <script type="text/javascript">
-
-        const params = new URL(window.location).searchParams;
-
-        document.getElementById("getSecretButton").onclick = function () {
-            location.href = "/requestmsg?token=" + params.get('token');
-        };
-
-    </script>
+    <script src="/static/js/getmsg.js"></script>
 </body>
 
 </html>

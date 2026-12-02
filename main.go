@@ -48,7 +48,12 @@ func main() {
 		e.Use(middleware.Logger())
 	}
 	e.Use(middleware.BodyLimit("1M"))
-	e.Use(middleware.Secure())
+	
+	secureConfig := middleware.DefaultSecureConfig
+	secureConfig.ContentSecurityPolicy = "default-src 'none'; script-src 'self'; style-src 'self'; " +
+		"img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; " +
+		"form-action 'self'; base-uri 'none'; frame-ancestors 'none'"
+	e.Use(middleware.SecureWithConfig(secureConfig))
 
 	e.GET("*", redirect)
 	e.File("/robots.txt", "static/robots.txt")
