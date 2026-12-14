@@ -8,7 +8,7 @@ require (
 	github.com/ory/dockertest/v3 v3.12.0
 	github.com/sethvargo/go-diceware v0.6.0
 	golang.org/x/crypto v0.59.0
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 )
 
 require (
